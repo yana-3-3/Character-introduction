@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캐릭터 프로필 생성기</title>
+    <style>
+        /* 생성기 자체 스타일 (어두운 테마) */
+        body { background-color: #121212; color: #e4e4e7; font-family: 'Pretendard', sans-serif; padding: 20px; margin: 0; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .container { display: flex; flex-wrap: wrap; gap: 40px; width: 100%; max-width: 1400px; justify-content: center; }
+        
+        /* 입력 폼 스타일 */
+        .editor-panel { flex: 1; min-width: 350px; max-width: 600px; background: #1e1e20; padding: 25px; border-radius: 12px; border: 1px solid #3f3f46; h2 { margin-top: 0; color: #a1a1aa; border-bottom: 1px solid #3f3f46; padding-bottom: 10px; } }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #a1a1aa; font-weight: bold; }
+        input, textarea, select { width: 100%; background: #27272a; border: 1px solid #3f3f46; color: #fff; padding: 10px; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+        input:focus, textarea:focus { border-color: #ef4444; outline: none; }
+        textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+        .row { display: flex; gap: 10px; }
+        .row .input-group { flex: 1; }
+
+        /* 복사 버튼 영역 */
+        .action-area { width: 100%; max-width: 700px; margin-top: 20px; text-align: center; }
+        button { background-color: #ef4444; color: white; border: none; padding: 15px 30px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.2s; width: 100%; }
+        button:hover { background-color: #dc2626; }
+        button:active { transform: scale(0.98); }
+
+        /* 미리보기 영역 */
+        .preview-panel { flex: 1; min-width: 350px; max-width: 700px; }
+        .preview-label { color: #a1a1aa; margin-bottom: 10px; display: block; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="editor-panel">
+            <h2>📝 정보 입력</h2>
+            
+            <div class="row">
+                <div class="input-group">
+                    <label>등급 (Class)</label>
+                    <input type="text" id="in_class" value="S-Class" oninput="update()">
+                </div>
+                <div class="input-group">
+                    <label>역할 (Role)</label>
+                    <input type="text" id="in_role" value="SENTINEL" oninput="update()">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>이미지 URL (움짤/사진 주소)</label>
+                <input type="text" id="in_img" value="https://cdn.caveduck.io/cdn-cgi/image/anim=true,f=auto,w=800/charim/9e315056-4483-42fc-b6bd-5a33dcc8115d" oninput="update()">
+            </div>
+
+            <div class="input-group">
+                <label>캐치프레이즈 (큰 제목)</label>
+                <input type="text" id="in_catchphrase" value="끝나지 않는 여름" oninput="update()">
+            </div>
+
+            <div class="input-group">
+                <label>코드네임 (예: 해저드 (HAZARD))</label>
+                <input type="text" id="in_codename" value="해저드 (HAZARD)" oninput="update()">
+            </div>
+
+            <div class="input-group">
+                <label>해시태그 (띄어쓰기로 구분)</label>
+                <input type="text" id="in_tags" value="#만성적과열 #접촉기피증 #건조한적의 #통제강박" oninput="update()" placeholder="#태그1 #태그2">
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>나이</label>
+                    <input type="text" id="in_age" value="25세" oninput="update()">
+                </div>
+                <div class="input-group">
+                    <label>소속</label>
+                    <input type="text" id="in_affil" value="액시엄 (AXIOM)" oninput="update()">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>신체</label>
+                    <input type="text" id="in_body" value="183cm / 탄탄한 체형" oninput="update()">
+                </div>
+                <div class="input-group">
+                    <label>외형</label>
+                    <input type="text" id="in_visual" value="검은색 머리카락, 적색 눈동자" oninput="update()">
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #3f3f46; margin: 20px 0;">
+
+            <div class="input-group">
+                <label>이능력 명칭</label>
+                <input type="text" id="in_abilityName" value="한여름 (Midsummer)" oninput="update()">
+            </div>
+
+            <div class="input-group">
+                <label>이능력 설명</label>
+                <textarea id="in_abilityDesc" oninput="update()">그의 시선이 닿은 곳은 겉보기엔 온전하나 내부에서부터 처참히 녹아내린다. 전장은 순식간에 일렁이는 아지랑이와 함께 끝나지 않는 한여름의 열기로 뒤덮이고, 그 압도적인 화력 속에서 적들은 안에서부터 타들어 간다. 타인을 태우는 만큼 자신도 소모하며, 그는 위태로운 열기 속에 홀로 서 있다.</textarea>
+            </div>
+
+            <div class="input-group">
+                <label>특이사항 및 성격</label>
+                <textarea id="in_notes" oninput="update()" style="min-height: 120px;">매사 냉소적이고 직설적인 언행을 보이며, 타인과 필요 이상의 관계를 맺는 것을 극도로 꺼리는 철저한 개인주의자다. 화염 능력의 영향으로 항상 체온이 높고 주변 공기까지 달궈지는 탓에, 사계절 내내 냉각 밴드를 착용하고 목이 드러나는 복장을 고수한다. 감정이 고조되면 붉은 눈동자가 짙어지며 열기가 상승하기에, 스스로를 통제하려는 강박적인 모습이 자주 목격된다.</textarea>
+            </div>
+            
+             <div class="input-group">
+                <label>상태 (Status)</label>
+                <input type="text" id="in_status" value="ACTIVE" oninput="update()">
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <span class="preview-label">▼ 미리보기 (Preview) ▼</span>
+            <div id="result-box"></div>
+        </div>
+    </div>
+
+    <div class="action-area">
+        <button onclick="copyCode()">📋 완성된 HTML 코드 복사하기</button>
+    </div>
+
+    <script>
+        function update() {
+            // 입력값 가져오기
+            const cls = document.getElementById('in_class').value;
+            const role = document.getElementById('in_role').value;
+            const img = document.getElementById('in_img').value;
+            const catchphrase = document.getElementById('in_catchphrase').value;
+            const codename = document.getElementById('in_codename').value;
+            const rawTags = document.getElementById('in_tags').value;
+            const age = document.getElementById('in_age').value;
+            const affil = document.getElementById('in_affil').value;
+            const body = document.getElementById('in_body').value;
+            const visual = document.getElementById('in_visual').value;
+            const abilityName = document.getElementById('in_abilityName').value;
+            const abilityDesc = document.getElementById('in_abilityDesc').value;
+            const notes = document.getElementById('in_notes').value;
+            const status = document.getElementById('in_status').value;
+
+            // 태그 처리
+            let tagHtml = '';
+            if(rawTags.trim() !== '') {
+                const tags = rawTags.split(' ');
+                tags.forEach(tag => {
+                    if(tag.trim() !== '') {
+                        tagHtml += `<span style="font-size: 0.85rem; color: #a1a1aa; border: 1px solid #52525b; padding: 4px 10px; border-radius: 20px;">${tag}</span>\n`;
+                    }
+                });
+            }
+
+            // 템플릿 생성
+            const template = `
+<div style="max-width: 700px; margin: 20px auto; background-color: #18181b; color: #e4e4e7; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #3f3f46; line-height: 1.6;">
+    <div style="position: relative; width: 100%; height: 350px; overflow: hidden;">
+        <div style="width: 100%; height: 100%; background: url('${img}') no-repeat center center / cover; transform: scale(1.05); filter: grayscale(50%);"></div>
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 70%; background: linear-gradient(to top, #18181b 0%, rgba(24, 24, 27, 0.8) 50%, rgba(24, 24, 27, 0) 100%);"></div>
+        <div style="position: absolute; bottom: 24px; left: 24px; z-index: 10;">
+            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                <span style="background-color: #ef4444; color: white; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 4px;">${cls}</span>
+                <span style="background-color: rgba(255, 255, 255, 0.2); color: #e4e4e7; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px);">${role}</span>
+            </div>
+            <h1 style="margin: 0; font-size: 2.5rem; color: #ffffff; font-weight: 800; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">${catchphrase}</h1>
+            <p style="margin: 4px 0 0; font-size: 1.1rem; color: #d4d4d8; font-weight: 500;">CODENAME : ${codename}</p>
+        </div>
+    </div>
+    <div style="padding: 24px;">
+        <div style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px;">
+            ${tagHtml}
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;">
+            <div style="background-color: #27272a; padding: 20px; border-radius: 8px; border: 1px solid #3f3f46;">
+                <h3 style="margin: 0 0 16px; font-size: 1rem; color: #a1a1aa; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Profile Data</h3>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #3f3f46; padding-bottom: 8px;">
+                        <span style="color: #a1a1aa; font-size: 0.9rem;">나이</span>
+                        <span style="color: #e4e4e7; font-weight: 500;">${age}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #3f3f46; padding-bottom: 8px;">
+                        <span style="color: #a1a1aa; font-size: 0.9rem;">소속</span>
+                        <span style="color: #e4e4e7; font-weight: 500;">${affil}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #3f3f46; padding-bottom: 8px;">
+                        <span style="color: #a1a1aa; font-size: 0.9rem;">신체</span>
+                        <span style="color: #e4e4e7; font-weight: 500;">${body}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-bottom: 0;">
+                        <span style="color: #a1a1aa; font-size: 0.9rem;">외형</span>
+                        <span style="color: #e4e4e7; font-weight: 500; text-align: right; font-size: 0.9rem;">${visual}</span>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: #27272a; padding: 20px; border-radius: 8px; border: 1px solid #3f3f46;">
+                <span style="margin: 0 0 16px; font-size: 1rem; color: #e4e4e7; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">${abilityName}</span>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div>
+                        <span style="display: block; color: #d4d4d8; font-size: 1rem; line-height: 1.4;">${abilityDesc}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="background-color: rgba(39, 39, 42, 0.5); border-left: 4px solid #71717a; padding: 16px 20px; border-radius: 0 8px 8px 0;">
+            <h4 style="margin: 0 0 8px; color: #e4e4e7; font-size: 1rem;">특이사항 및 성격</h4>
+            <p style="margin: 0; color: #a1a1aa; font-size: 0.9rem; line-height: 1.6;">
+                ${notes}
+            </p>
+        </div>
+    </div>
+    <div style="background-color: #09090b; padding: 12px 24px; border-top: 1px solid #3f3f46; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.8rem; color: #71717a;">LAST UPDATE: ????</span>
+        <span style="font-size: 0.8rem; color: #10b981; font-weight: bold;">● STATUS: ${status}</span>
+    </div>
+</div>`;
+
+            // 화면 표시용 (미리보기)
+            document.getElementById('result-box').innerHTML = template;
+            
+            // 복사용 (여기서 정규식 .replace(/^\s+/gm, '') 을 사용해 각 줄의 앞 공백 제거)
+            return template.replace(/^\s+/gm, '').trim(); 
+        }
+
+        function copyCode() {
+            const code = update(); // 공백이 제거된 코드를 받아옴
+            navigator.clipboard.writeText(code).then(() => {
+                alert("코드가 복사되었습니다! (앞쪽 공백 제거 완료)");
+            }).catch(err => {
+                alert("복사에 실패했습니다.");
+            });
+        }
+
+        window.onload = update;
+    </script>
+</body>
+</html>
